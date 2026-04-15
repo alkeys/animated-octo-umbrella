@@ -1,0 +1,66 @@
+{
+    "results": [
+        {
+            "gender": "male",
+            "name": {
+                "title": "Mr",
+                "first": "Roberto",
+                "last": "Aguilar"
+            },
+            "location": {
+                "street": {
+                    "number": 5642,
+                    "name": "Calle del Prado"
+                },
+                "city": "Sevilla",
+                "state": "Castilla y León",
+                "country": "Spain",
+                "postcode": 95646,
+                "coordinates": {
+                    "latitude": "59.8620",
+                    "longitude": "-84.4955"
+                },
+                "timezone": {
+                    "offset": "-10:00",
+                    "description": "Hawaii"
+                }
+            },
+            "email": "roberto.aguilar@example.com",
+            "login": {
+                "uuid": "d019dd5f-1c57-486d-8fe0-88f7d49a3fe8",
+                "username": "tinybear559",
+                "password": "vulcan",
+                "salt": "fUvEHx2c",
+                "md5": "82742942fdc22cb49d00753167115696",
+                "sha1": "1aa0cc0336d319afd0acb6ffb060305947240ea0",
+                "sha256": "d1f673a95c2f4a48e9461231bb8b0b9cce68b215bd92927ba974364394d030ab"
+            },
+            "dob": {
+                "date": "1976-05-11T17:25:14.069Z",
+                "age": 49
+            },
+            "registered": {
+                "date": "2022-01-29T22:13:10.997Z",
+                "age": 4
+            },
+            "phone": "982-662-995",
+            "cell": "661-286-259",
+            "id": {
+                "name": "DNI",
+                "value": "48763291-H"
+            },
+            "picture": {
+                "large": "https://randomuser.me/api/portraits/men/46.jpg",
+                "medium": "https://randomuser.me/api/portraits/med/men/46.jpg",
+                "thumbnail": "https://randomuser.me/api/portraits/thumb/men/46.jpg"
+            },
+            "nat": "ES"
+        }
+    ],
+    "info": {
+        "seed": "3f0a8b70809d21ab",
+        "results": 1,
+        "page": 1,
+        "version": "1.4"
+    }
+}
