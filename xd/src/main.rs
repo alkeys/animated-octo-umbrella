@@ -1,8 +1,8 @@
 use serde::Deserialize;
-use std::{collections::{BTreeMap, HashMap}, fs};
+use std::{collections::BTreeMap, fs};
 
 #[derive(Debug, Deserialize, Clone)]
-struct ResultData {
+struct Respuesta {
     results: Vec<Person>,
 }
 
@@ -50,30 +50,19 @@ struct Login {
     sha256: String,
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let contenido = fs::read_to_string("data.json")?;
-    let datos: ResultData = serde_json::from_str(&contenido)?;
+    let datos: Respuesta = serde_json::from_str(&contenido)?;
+    let mut personasmap: BTreeMap<i32, Person> = BTreeMap::new();
 
-    let mut personas_por_usuario: HashMap<String, Person> = HashMap::new();
-    let mut personas_ordenadas: BTreeMap<String, Person> = BTreeMap::new();
-
-    for personas in datos.results {
-        let clave_usuario = personas.login.username.clone();
-        let clave_orden = format!("{} {}", personas.name.last, personas.name.first);
-
-        personas_por_usuario.insert(clave_usuario, personas.clone());
-        personas_ordenadas.insert(clave_orden, personas);
+    let mut contador=0; 
+    for persona in datos.results {
+        personasmap.insert(contador, persona);
+        contador += 1;
     }
-
-    println!("Personas cargadas: {}", personas_por_usuario.len());
-
-    if let Some(persona) = personas_por_usuario.get("tinybear559") {
-        println!("Encontrada por usuario: {} {} <{}>", persona.name.first, persona.name.last, persona.email);
-    }
-
-    for (clave, persona) in &personas_ordenadas {
-        println!("{} -> {} {}", clave, persona.name.first, persona.name.last);
-    }
+    
+    print!("el nombre de la persona es  : {}", personasmap.get(&0).unwrap().name.first);
 
     Ok(())
+
 }
